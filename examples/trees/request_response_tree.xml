@@ -21,8 +21,8 @@
   on the response topic is taken as the reply — MQTT 3.1.1 has no correlation
   data, so give each caller its own response topic if several share a device.
 -->
-<BTEng format_version="1.0" main_tree_to_execute="request_response">
-  <Tree ID="request_response">
+<root BTEng_format="1.0" main_tree_to_execute="request_response">
+  <BehaviorTree ID="request_response">
     <Sequence name="MqttRequestResponseDemo">
 
       <MqttConnect name="Connect"
@@ -45,5 +45,5 @@
                       client_id="rr" />
 
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>

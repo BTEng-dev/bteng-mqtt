@@ -16,8 +16,8 @@
   Publishing retained and then subscribing is what makes this demo work against
   any broker with nothing else running: the retained message is the traffic.
 -->
-<BTEng format_version="1.0" main_tree_to_execute="demo">
-  <Tree ID="demo">
+<root BTEng_format="1.0" main_tree_to_execute="demo">
+  <BehaviorTree ID="demo">
     <Sequence name="MqttDemo">
 
       <MqttConnect name="Connect"
@@ -67,5 +67,5 @@
                       client_id="demo" />
 
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>

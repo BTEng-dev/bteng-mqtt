@@ -24,31 +24,31 @@ from bteng_mqtt.runtime import (
 from tests.helpers import DEFAULT_TOPICS
 
 GOOD_TREE = """<?xml version="1.0" encoding="UTF-8"?>
-<BTEng format_version="1.0" main_tree_to_execute="good">
-  <Tree ID="good">
+<root BTEng_format="1.0" main_tree_to_execute="good">
+  <BehaviorTree ID="good">
     <Sequence name="Good">
       <MqttConnect    name="Connect"    client_id="good" />
       <MqttPublish    name="Publish"    client_id="good" topic_alias="label"
                       value="{greeting}" />
       <MqttDisconnect name="Disconnect" client_id="good" />
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
 
 FAILING_TREE = """<?xml version="1.0" encoding="UTF-8"?>
-<BTEng format_version="1.0" main_tree_to_execute="bad">
-  <Tree ID="bad">
+<root BTEng_format="1.0" main_tree_to_execute="bad">
+  <BehaviorTree ID="bad">
     <Sequence name="Bad">
       <MqttConnect name="Connect" client_id="bad" />
       <MqttSubscribe name="WaitForNothing" client_id="bad" topic_alias="label"
                      timeout="0.1" />
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
 
-BROKEN_XML = "<BTEng><Tree ID='oops'><Sequence name='x'>"
+BROKEN_XML = "<root><BehaviorTree ID='oops'><Sequence name='x'>"
 
 
 @pytest.fixture

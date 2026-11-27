@@ -65,7 +65,7 @@ def load_tree(
     path:
         The ``.xml`` file, in BTEng XML format.
     tree_id:
-        Which ``<Tree ID="...">`` to build when the file holds several.
+        Which ``<BehaviorTree ID="...">`` to build when the file holds several.
         Defaults to the first, or the one named by ``main_tree_to_execute``.
     blackboard:
         An existing blackboard to use; a fresh one is created when omitted.

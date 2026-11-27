@@ -35,8 +35,8 @@ project/
 ```
 
 ```xml
-<BTEng format_version="1.0" main_tree_to_execute="main">
-  <Tree ID="main">
+<root BTEng_format="1.0" main_tree_to_execute="main">
+  <BehaviorTree ID="main">
     <Sequence name="ConveyorFlow">
       <MqttConnect      name="Connect"    client_id="main" host="127.0.0.1" port="1883" />
       <MqttPublish      name="Start"      client_id="main" topic_alias="conveyor_cmd" value="start" />
@@ -44,8 +44,8 @@ project/
                         expected_value="running" timeout="10.0" />
       <MqttDisconnect   name="Disconnect" client_id="main" />
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 ```
 
 ```bash

@@ -25,8 +25,8 @@
   has no request/reply read — which is why the wildcard subscription above has
   to come first.
 -->
-<BTEng format_version="1.0" main_tree_to_execute="advanced">
-  <Tree ID="advanced">
+<root BTEng_format="1.0" main_tree_to_execute="advanced">
+  <BehaviorTree ID="advanced">
     <Sequence name="MqttAdvancedDemo">
 
       <MqttConnect name="Connect"
@@ -75,5 +75,5 @@
                       client_id="adv" />
 
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>

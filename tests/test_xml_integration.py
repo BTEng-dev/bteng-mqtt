@@ -11,8 +11,8 @@ from bteng_mqtt.runtime import TreeRunner
 from tests.helpers import DEFAULT_TOPICS, new_blackboard
 
 DEMO_TREE = """<?xml version="1.0" encoding="UTF-8"?>
-<BTEng format_version="1.0" main_tree_to_execute="demo">
-  <Tree ID="demo">
+<root BTEng_format="1.0" main_tree_to_execute="demo">
+  <BehaviorTree ID="demo">
     <Sequence name="Demo">
       <MqttConnect   name="Connect"    client_id="demo" />
       <MqttPublish   name="Publish"    client_id="demo" topic_alias="temp"
@@ -23,19 +23,19 @@ DEMO_TREE = """<?xml version="1.0" encoding="UTF-8"?>
                      operator="ge" expected_value="20" />
       <MqttDisconnect name="Disconnect" client_id="demo" />
     </Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
 
 TWO_TREES = """<?xml version="1.0" encoding="UTF-8"?>
-<BTEng format_version="1.0" main_tree_to_execute="second">
-  <Tree ID="first">
+<root BTEng_format="1.0" main_tree_to_execute="second">
+  <BehaviorTree ID="first">
     <Sequence name="First"><Sleep name="S1" duration="0" /></Sequence>
-  </Tree>
-  <Tree ID="second">
+  </BehaviorTree>
+  <BehaviorTree ID="second">
     <Sequence name="Second"><Sleep name="S2" duration="0" /></Sequence>
-  </Tree>
-</BTEng>
+  </BehaviorTree>
+</root>
 """
 
 
