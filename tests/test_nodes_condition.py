@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import time
 
+import pytest
 from bteng import NodeStatus
 
 from bteng_mqtt.nodes.condition import MqttCondition
@@ -198,7 +199,7 @@ class TestCondition:
 
 class TestSleep:
     def test_returns_running_then_success(self):
-        node = make_node(Sleep, params={"duration": "0.05"})
+        node = make_node(Sleep, params={"duration": "50"})  # milliseconds
         assert node.execute_tick() is NodeStatus.RUNNING
         assert settle(node) is NodeStatus.SUCCESS
 
@@ -206,7 +207,7 @@ class TestSleep:
         node = make_node(Sleep, params={"duration": "0"})
         assert node.execute_tick() is NodeStatus.SUCCESS
 
-    def test_non_numeric_duration_fails(self):
-        node = make_node(Sleep, params={"duration": "soon"})
-        assert node.execute_tick() is NodeStatus.FAILURE
-        assert "must be a number" in node.feedback_message
+    def test_non_numeric_duration_fails_at_build(self):
+        # bteng's Sleep rejects a bad literal when the node is built, not on a tick.
+        with pytest.raises(ValueError, match="non-negative number of milliseconds"):
+            make_node(Sleep, params={"duration": "soon"})

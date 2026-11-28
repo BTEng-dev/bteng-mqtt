@@ -189,7 +189,7 @@ class TestTreeRunner:
         from bteng_mqtt.nodes.sleep import Sleep
         from tests.helpers import make_node
 
-        node = make_node(Sleep, params={"duration": "10"})
+        node = make_node(Sleep, params={"duration": "10000"})  # ms
         assert TreeRunner(node, timeout=0.05, pretty=False).run() is NodeStatus.FAILURE
 
     def test_pretty_output_logs_one_line_per_leaf(self, manager, caplog):

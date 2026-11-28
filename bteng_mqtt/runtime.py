@@ -291,7 +291,7 @@ def run_one(path: Path, presets: dict[str, object], timeout: float, pretty: bool
     """Run a single tree to completion and return its final status.
 
     Any failure to build or tick the tree (unparseable XML, unknown node tag, a
-    bad input like a non-numeric Sleep duration) becomes a FAILURE result rather
+    bad input like a Sleep duration that is not a number) becomes a FAILURE result rather
     than an exception, so one broken tree never aborts a batch.
     """
     Blackboard.reset("run")

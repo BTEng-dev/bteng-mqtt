@@ -63,7 +63,7 @@ bteng-mqtt run trees/ -n config/mqtt_config.yaml
 | `MqttCondition` | Synchronous check of the last value received; never blocks |
 | `MqttBatchRead` | Copy several topics' latest values to the blackboard |
 | `MqttRequestResponse` | Request/reply topic pair, the `OpcUaCallMethod` analog |
-| `Sleep` | Timed wait, identical to the node in `bteng-opcua` |
+| `Sleep` | Timed wait — bteng's built-in since 0.4; `duration` is in **milliseconds** |
 
 ## Commands
 

@@ -51,7 +51,7 @@
                      timeout="5.0"
                      persistent="true" />
 
-      <Sleep name="LetRetainedArrive" duration="0.3" />
+      <Sleep name="LetRetainedArrive" duration="300" />
 
       <MqttBatchRead name="ReadLineState"
                      client_id="adv"

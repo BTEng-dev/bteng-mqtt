@@ -117,7 +117,7 @@ aliases and rejected for publish.
 | `MqttBatchRead` | StatefulAction | copy the cached latest value of N aliases to the blackboard |
 | `MqttRequestResponse` | StatefulAction | publish a request, correlate the reply on `response_topic`, time out — the `OpcUaCallMethod` analog |
 | `MqttUnsubscribe` | StatefulAction | drop a persistent subscription explicitly |
-| `Sleep` | StatefulAction | carried over from bteng_opcua |
+| `Sleep` | Action | bteng's built-in since 0.4 (`duration`/`msec` in milliseconds); re-exported here |
 
 Every node takes `client_id` (default `"default"`), accepts either
 `topic_alias` or a raw `topic` + `payload_type`, and writes results through an

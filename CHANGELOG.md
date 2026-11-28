@@ -16,6 +16,11 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **Trees use BTEng XML format 1.0** (BehaviorTree.CPP names): `<BTEng>` → `<root BTEng_format="1.0">`, `<Tree>` → `<BehaviorTree>`.
   Tree logic is unchanged. **`Timeout` is now in milliseconds**; see bteng's
   `docs/reference/xml.md` for the full conversion table.
+- **`Sleep` is now bteng's built-in, and `duration` is in milliseconds.** This package's
+  own `Sleep` (seconds) is gone; `from bteng_mqtt import Sleep` still works and gives bteng's
+  class, which bteng registers itself. Convert trees: `<Sleep duration="0.3"/>` →
+  `<Sleep duration="300"/>` (`msec="300"` is the same). A non-numeric literal now fails
+  when the tree is built instead of returning FAILURE on its first tick.
 
 ## [0.1.0] — never released (included in 0.4.0)
 

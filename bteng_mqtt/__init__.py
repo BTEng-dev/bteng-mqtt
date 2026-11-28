@@ -88,7 +88,8 @@ BTENG_NODES: list[tuple[str, type]] = [
     ("MqttCondition",       MqttCondition),
     ("MqttBatchRead",       MqttBatchRead),
     ("MqttRequestResponse", MqttRequestResponse),
-    ("Sleep",               Sleep),
+    # Sleep is bteng's built-in since 0.4 and registered by bteng itself;
+    # listing it here would overwrite it (with a warning) for no gain.
 ]
 
 __all__ = [
