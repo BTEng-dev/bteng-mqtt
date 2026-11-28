@@ -13,7 +13,7 @@ MQTT integration for the [BTEng](https://github.com/BTEng-dev/bteng) Behavior Tr
 ## Requirements
 
 - Python 3.12+
-- [bteng](https://github.com/BTEng-dev/bteng) >= 0.3.2
+- [bteng](https://github.com/BTEng-dev/bteng) >= 0.4.0, < 0.5
 - [paho-mqtt](https://github.com/eclipse-paho/paho.mqtt.python) >= 2.0
 - PyYAML >= 6.0
 - An MQTT broker for live runs. If you cannot install mosquitto, `pip install amqtt` provides one that does not need root.
