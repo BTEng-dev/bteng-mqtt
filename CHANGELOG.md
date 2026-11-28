@@ -22,7 +22,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   `<Sleep duration="300"/>` (`msec="300"` is the same). A non-numeric literal now fails
   when the tree is built instead of returning FAILURE on its first tick.
 
-## [0.1.0] — never released (included in 0.4.0)
+## [0.1.0] — 2026-11-08
 
 First working version: a project with a topic registry and tree XML runs MQTT
 behavior trees with no Python of its own.
@@ -52,7 +52,7 @@ behavior trees with no Python of its own.
 
 ### Notes
 - Requires `bteng >= 0.3.2` and Python >= 3.12, which resolves from PyPI, so
-  `pip install -e .` is enough. This package is not published yet.
+  `pip install -e .` is enough.
   Verified against bteng 0.3.2: 381 passed, 14 skipped (the broker-marked
   integration tests, with no broker listening), the same as on 0.3.1, and all
   three example trees parse identically. No MQTT tree uses a control or decorator
